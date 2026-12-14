@@ -1,0 +1,116 @@
+<header class="page-header">
+  <div class="container">
+    <h1><app-icon [name]="section().icon" />{{ 'sections.' + type() + '.title' | t }}</h1>
+    <p class="lead">{{ 'sections.' + type() + '.intro' | t }}</p>
+  </div>
+</header>
+
+<div class="container section">
+  <form class="filters" role="search" (submit)="$event.preventDefault()">
+    <h2 class="visually-hidden">{{ 'filters.title' | t }}</h2>
+
+    <div class="field search">
+      <label class="label" for="filter-query">{{ 'filters.search' | t }}</label>
+      <div class="input-with-icon">
+        <app-icon name="search" />
+        <input
+          id="filter-query"
+          class="input"
+          type="search"
+          autocomplete="off"
+          [placeholder]="'filters.searchPlaceholder' | t"
+          [value]="query()"
+          (input)="onQuery($event)"
+        />
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="filter-category">{{ 'filters.category' | t }}</label>
+      <select
+        id="filter-category"
+        class="select"
+        (change)="onCategory($event)"
+      >
+        <option value="" [selected]="!category()">{{ 'filters.allCategories' | t }}</option>
+        @for (cat of section().categories; track cat) {
+          <option [value]="cat" [selected]="cat === category()">{{ 'categories.' + type() + '.' + cat | t }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="label" for="filter-cost">{{ 'filters.cost' | t }}</label>
+      <select id="filter-cost" class="select" (change)="onCost($event)">
+        <option value="" [selected]="!cost()">{{ 'filters.anyCost' | t }}</option>
+        <option value="free" [selected]="cost() === 'free'">{{ 'filters.freeOnly' | t }}</option>
+        <option value="low-cost" [selected]="cost() === 'low-cost'">{{ 'filters.lowCostOnly' | t }}</option>
+      </select>
+    </div>
+
+    @if (hasFilters()) {
+      <button type="button" class="btn btn-quiet clear" (click)="clearFilters()">
+        <app-icon name="close" />
+        {{ 'filters.clear' | t }}
+      </button>
+    }
+  </form>
+
+  <div class="summary">
+    <p class="count" role="status">
+      @if (!loading()) {
+        <strong>{{
+          results().length === 1
+            ? ('filters.resultsOne' | t)
+            : ('filters.resultsMany' | t: { count: results().length })
+        }}</strong>
+      }
+    </p>
+    <p class="area-note">
+      @if (location.region(); as region) {
+        {{ 'location.showing' | t: { area: region.name } }}
+      } @else {
+        {{ 'location.noneChosen' | t }}
+      }
+    </p>
+  </div>
+
+  @if (loading()) {
+    <p>{{ 'common.loading' | t }}</p>
+  } @else if (error()) {
+    <p class="callout">{{ 'common.loadError' | t }}</p>
+  } @else if (results().length) {
+    <p class="sample-flag">{{ 'common.sampleContent' | t }}</p>
+    <ul class="grid-cards plain-list">
+      @for (listing of results(); track listing.id) {
+        <li><app-listing-card [listing]="listing" /></li>
+      }
+    </ul>
+  } @else {
+    <div class="empty">
+      <h2>{{ 'filters.emptyTitle' | t }}</h2>
+      <p>{{ 'filters.emptyText' | t }}</p>
+      <div class="empty-actions">
+        @if (hasFilters()) {
+          <button type="button" class="btn btn-quiet" (click)="clearFilters()">
+            {{ 'filters.clear' | t }}
+          </button>
+        }
+        @if (location.region()) {
+          <button type="button" class="btn btn-theme" (click)="showAllUk()">
+            {{ 'filters.showAllUk' | t }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <aside class="org-cta">
+    <h2>{{ 'home.orgTitle' | t }}</h2>
+    <p>{{ 'home.orgText' | t }}</p>
+    <a class="btn btn-theme" routerLink="/submit" [queryParams]="{ type: type() }">
+      {{ 'home.orgCta' | t }}
+      <app-icon name="arrow" />
+    </a>
+  </aside>
+</div>

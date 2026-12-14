@@ -1,0 +1,95 @@
+<header class="page-header">
+  <div class="container">
+    <h1><app-icon name="info" />{{ 'sections.information.title' | t }}</h1>
+    <p class="lead">{{ 'sections.information.intro' | t }}</p>
+  </div>
+</header>
+
+<div class="container section">
+  <div class="callout disclaimer" role="note">
+    <app-icon name="info" />
+    <div>
+      <h2>{{ 'information.disclaimerTitle' | t }}</h2>
+      <p>{{ 'information.disclaimer' | t }}</p>
+    </div>
+  </div>
+
+  <div class="topics" role="group" [attr.aria-label]="'information.topicsLabel' | t">
+    <button
+      type="button"
+      class="topic"
+      [attr.aria-pressed]="selected() === null"
+      (click)="selected.set(null)"
+    >
+      {{ 'information.allTopics' | t }}
+    </button>
+    @for (cat of categories; track cat) {
+      <button
+        type="button"
+        class="topic"
+        [attr.aria-pressed]="selected() === cat"
+        (click)="selected.set(cat)"
+      >
+        {{ 'information.categories.' + cat | t }}
+      </button>
+    }
+  </div>
+
+  <p class="area-note">
+    @if (location.region(); as region) {
+      {{ 'location.showing' | t: { area: region.name } }}
+    } @else {
+      {{ 'location.noneChosen' | t }}
+    }
+  </p>
+
+  @if (loading()) {
+    <p>{{ 'common.loading' | t }}</p>
+  } @else if (error()) {
+    <p class="callout">{{ 'common.loadError' | t }}</p>
+  } @else {
+    <p class="sample-flag">{{ 'common.sampleContent' | t }}</p>
+    <ul class="articles">
+      @for (article of articles(); track article.id) {
+        <li [id]="article.id">
+          <details class="article" [open]="fragment() === article.id">
+            <summary>
+              <span class="meta">
+                <span class="chip">{{ 'information.categories.' + article.category | t }}</span>
+                @if (regionName(article.region); as area) {
+                  <span class="chip chip-area"><app-icon name="pin" />{{ area }}</span>
+                }
+              </span>
+              <h2 class="article-title">{{ article.title }}</h2>
+              <span class="summary-text">{{ article.summary }}</span>
+              <span class="toggle">{{ 'information.readMore' | t }}</span>
+            </summary>
+            <div class="body">
+              @for (paragraph of article.body; track $index) {
+                <p>{{ paragraph }}</p>
+              }
+              @if (article.sources.length) {
+                <h3>{{ 'information.sources' | t }}</h3>
+                <ul>
+                  @for (source of article.sources; track source.url) {
+                    <li>
+                      <a [href]="source.url" target="_blank" rel="noopener noreferrer">
+                        {{ source.label }}
+                        <span class="visually-hidden">{{ 'common.opensInNewTab' | t }}</span>
+                      </a>
+                    </li>
+                  }
+                </ul>
+              }
+              <p class="updated">
+                {{
+                  'information.updated' | t: { date: (article.updated | date: 'd MMMM y') ?? '' }
+                }}
+              </p>
+            </div>
+          </details>
+        </li>
+      }
+    </ul>
+  }
+</div>

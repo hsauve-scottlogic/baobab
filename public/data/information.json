@@ -1,0 +1,119 @@
+[
+  {
+    "id": "legal-advice",
+    "category": "legal",
+    "title": "Getting free legal advice on your asylum claim",
+    "summary": "You may be able to get free legal help (legal aid) with your asylum claim. Get advice as early as you can.",
+    "body": [
+      "Legal aid can pay for an immigration solicitor or adviser to help with your asylum claim if you cannot afford one.",
+      "Only use advisers who are regulated. Be careful of anyone who asks for money to 'guarantee' a result.",
+      "A support organisation can help you find an adviser near you."
+    ],
+    "region": "uk-wide",
+    "updated": "2026-12-01",
+    "highlight": true,
+    "sources": [{ "label": "GOV.UK: Legal aid", "url": "https://www.gov.uk/legal-aid" }]
+  },
+  {
+    "id": "asylum-support",
+    "category": "money",
+    "title": "Asylum support: housing and money while you wait",
+    "summary": "If you have claimed asylum and have nowhere to live or no money, you can apply for asylum support.",
+    "body": [
+      "Asylum support can include somewhere to live, a weekly cash allowance on a payment card, or both.",
+      "Migrant Help can help you apply and can help if you have problems with your accommodation."
+    ],
+    "region": "uk-wide",
+    "updated": "2026-11-20",
+    "highlight": true,
+    "sources": [
+      { "label": "GOV.UK: Asylum support", "url": "https://www.gov.uk/asylum-support" },
+      { "label": "Migrant Help", "url": "https://www.migranthelpuk.org" }
+    ]
+  },
+  {
+    "id": "gp-registration",
+    "category": "health",
+    "title": "You can register with a doctor (GP) for free",
+    "summary": "Anyone in England can register with a GP. You do not need proof of address or immigration status.",
+    "body": [
+      "Registering with a GP and seeing a GP are free. If a surgery asks for documents you do not have, they should still register you.",
+      "In an emergency, call 999. For urgent medical help that is not an emergency, call 111."
+    ],
+    "region": "uk-wide",
+    "updated": "2026-10-15",
+    "sources": [
+      {
+        "label": "NHS: How to register with a GP surgery",
+        "url": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/"
+      }
+    ]
+  },
+  {
+    "id": "school-places",
+    "category": "rights",
+    "title": "Your children have the right to go to school",
+    "summary": "All children aged 5 to 16 in the UK can go to a state school for free, whatever their immigration status.",
+    "body": [
+      "Contact your local council to apply for a school place. Many children can also get free school meals.",
+      "Ask the school about extra English support for your child."
+    ],
+    "region": "uk-wide",
+    "updated": "2026-09-30",
+    "sources": [{ "label": "GOV.UK: School admissions", "url": "https://www.gov.uk/schools-admissions" }]
+  },
+  {
+    "id": "move-on",
+    "category": "housing",
+    "title": "Got refugee status? Act quickly on housing",
+    "summary": "When you get a positive decision, your asylum support and accommodation will end after a short time. Contact your local council straight away.",
+    "body": [
+      "Do not wait. Tell your local council you are at risk of becoming homeless as soon as you get your decision letter.",
+      "You may need to apply for Universal Credit and open a bank account. A support organisation can help you with each step."
+    ],
+    "region": "uk-wide",
+    "updated": "2026-12-05",
+    "highlight": true,
+    "sources": [{ "label": "Refugee Council", "url": "https://www.refugeecouncil.org.uk" }]
+  },
+  {
+    "id": "law-changes",
+    "category": "legal",
+    "title": "Changes to immigration rules: what you need to know",
+    "summary": "Placeholder: a plain-English summary of recent changes to the law will go here, checked by a qualified adviser.",
+    "body": [
+      "This is placeholder text. Before launch, this article must be written and checked by a qualified immigration adviser."
+    ],
+    "region": "uk-wide",
+    "updated": "2026-12-10",
+    "sources": [
+      { "label": "GOV.UK: Immigration rules", "url": "https://www.gov.uk/guidance/immigration-rules" }
+    ]
+  },
+  {
+    "id": "permission-to-work",
+    "category": "rights",
+    "title": "Can I work while I wait for a decision?",
+    "summary": "Most people waiting for an asylum decision are not allowed to work, but you can volunteer.",
+    "body": [
+      "If you have waited a long time for a decision, you may be able to ask for permission to work in some jobs. Speak to an adviser before you apply.",
+      "Volunteering for a charity or community group is allowed and can help you build skills and confidence."
+    ],
+    "region": "uk-wide",
+    "updated": "2026-11-02",
+    "sources": [{ "label": "Refugee Council", "url": "https://www.refugeecouncil.org.uk" }]
+  },
+  {
+    "id": "manchester-drop-in",
+    "category": "legal",
+    "title": "Free advice drop-in every Wednesday",
+    "summary": "Ask questions about your case, letters or support at a weekly drop-in with trained advisers.",
+    "body": [
+      "No appointment needed. Interpreters available for Arabic, Farsi, Kurdish and Tigrinya.",
+      "Bring any letters you have received."
+    ],
+    "region": "manchester",
+    "updated": "2026-12-08",
+    "sources": []
+  }
+]

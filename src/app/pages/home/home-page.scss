@@ -1,0 +1,199 @@
+:host {
+  display: block;
+}
+
+.plain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Hero ------------------------------------------------------------------ */
+.hero {
+  background: linear-gradient(160deg, var(--color-sun-tint) 0%, var(--color-bg) 70%);
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: 2rem;
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+
+  @media (max-width: 48rem) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero-text h1 {
+  color: var(--color-teal-deep);
+}
+
+.hero-text .lead {
+  color: var(--color-text);
+  margin-block-end: 1.75rem;
+}
+
+/* Overlapping soft circles: warm, layered, like people gathered together. */
+.hero-art {
+  position: relative;
+  aspect-ratio: 1;
+  max-inline-size: 22rem;
+  justify-self: center;
+  inline-size: 100%;
+
+  @media (max-width: 48rem) {
+    display: none;
+  }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.blob-sun {
+  inset: 0 15% 30% 15%;
+  background: var(--color-sun);
+}
+.blob-clay {
+  inset: 35% 45% 0 0;
+  background: #e98a5c;
+}
+.blob-leaf {
+  inset: 40% 0 5% 42%;
+  background: #8cc07a;
+}
+.blob-teal {
+  inset: 25% 28% 22% 28%;
+  background: #6fb8b1;
+  opacity: 0.7;
+}
+
+/* Section tiles --------------------------------------------------------- */
+.tiles {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  block-size: 100%;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--theme-tint);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+.tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  margin-block-end: 0.5rem;
+  border-radius: 50%;
+  background: var(--theme);
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.tile-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--theme);
+}
+
+/* Bands & section headings ---------------------------------------------- */
+.band {
+  background: var(--theme-tint);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-block-end: 1.25rem;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  color: var(--theme);
+}
+
+/* Important information ------------------------------------------------- */
+.updates {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.update {
+  padding: 1.25rem 1.35rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  border-inline-start: 6px solid var(--theme);
+  box-shadow: var(--shadow);
+
+  h3 {
+    margin-block: 0.6rem 0.4rem;
+  }
+
+  h3 a {
+    color: var(--color-text);
+  }
+
+  .updated {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+}
+
+/* Organisations call to action ------------------------------------------ */
+.org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-teal-tint);
+
+  h2 {
+    color: var(--color-teal-deep);
+    font-size: 1.5rem;
+  }
+
+  p {
+    margin: 0;
+    max-inline-size: 40rem;
+  }
+}

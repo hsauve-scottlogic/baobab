@@ -1,0 +1,418 @@
+@use '@fontsource-variable/nunito';
+
+/* ==========================================================================
+   Design tokens
+   Colourful and joyful, but calm: warm sunrise tones on a soft cream base,
+   with deep teal as the steady anchor. All text pairings meet WCAG AA.
+   ========================================================================== */
+:root {
+  --color-bg: #fff8ee;
+  --color-surface: #ffffff;
+  --color-text: #2b2118;
+  --color-muted: #5c4f44;
+  --color-border: #e8dccb;
+
+  --color-teal: #16625e;
+  --color-teal-tint: #ddf0ec;
+  --color-teal-deep: #16413f;
+  --color-clay: #ae431a;
+  --color-clay-tint: #fbe3d6;
+  --color-leaf: #386b2c;
+  --color-leaf-tint: #e4f1dc;
+  --color-plum: #6a3d7c;
+  --color-plum-tint: #efe3f3;
+  --color-sun: #f2b33d;
+  --color-sun-tint: #fdebc8;
+
+  --color-focus: #f2b33d;
+
+  --font-body: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans',
+    sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius: 1rem;
+  --radius-lg: 1.75rem;
+  --shadow: 0 1px 2px rgb(43 33 24 / 6%), 0 6px 20px rgb(43 33 24 / 7%);
+  --shadow-hover: 0 2px 4px rgb(43 33 24 / 8%), 0 12px 28px rgb(43 33 24 / 12%);
+
+  --container: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+
+  /* Section themes default to teal; pages and cards override via .theme-* classes. */
+  --theme: var(--color-teal);
+  --theme-tint: var(--color-teal-tint);
+}
+
+.theme-activities {
+  --theme: var(--color-clay);
+  --theme-tint: var(--color-clay-tint);
+}
+.theme-volunteering {
+  --theme: var(--color-leaf);
+  --theme-tint: var(--color-leaf-tint);
+}
+.theme-education {
+  --theme: var(--color-teal);
+  --theme-tint: var(--color-teal-tint);
+}
+.theme-information {
+  --theme: var(--color-plum);
+  --theme-tint: var(--color-plum-tint);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+}
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--color-teal);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.08em;
+}
+a:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+img,
+svg {
+  max-inline-size: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--color-focus);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.lead {
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  color: var(--color-muted);
+  max-inline-size: 42rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.grid-cards {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+/* Page header used at the top of each section page */
+.page-header {
+  background: var(--theme-tint);
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: -4rem;
+    inset-block-start: -4rem;
+    inline-size: 14rem;
+    block-size: 14rem;
+    border-radius: 50%;
+    background: var(--theme);
+    opacity: 0.12;
+  }
+
+  h1 {
+    color: var(--theme);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .lead {
+    color: var(--color-text);
+    margin-block-end: 0;
+  }
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-primary {
+  background: var(--color-teal);
+  color: #fff;
+  &:hover {
+    background: var(--color-teal-deep);
+  }
+}
+
+.btn-sun {
+  background: var(--color-sun);
+  color: var(--color-text);
+  &:hover {
+    background: #e9a52a;
+  }
+}
+
+.btn-theme {
+  background: var(--theme);
+  color: #fff;
+  &:hover {
+    filter: brightness(0.9);
+  }
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+  &:hover {
+    background: var(--color-surface);
+    border-color: var(--color-muted);
+  }
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--theme-tint);
+  color: var(--theme);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--color-sun-tint);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.badge-free {
+  background: var(--color-sun);
+}
+
+.callout {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--color-sun-tint);
+  border-inline-start: 6px solid var(--color-sun);
+
+  p:last-child {
+    margin-block-end: 0;
+  }
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  color: var(--color-muted);
+}
+
+.sample-flag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-block-end: 1.5rem;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.hint {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.input,
+.select,
+.textarea {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid #a89886;
+  border-radius: var(--radius-sm);
+
+  &:hover {
+    border-color: var(--color-muted);
+  }
+  &:focus-visible {
+    border-color: var(--color-text);
+  }
+  &[aria-invalid='true'] {
+    border-color: #b3261e;
+  }
+}
+
+.select {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b2118' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.1rem;
+}
+[dir='rtl'] .select {
+  background-position: left 0.75rem center;
+}
+
+.textarea {
+  min-block-size: 8rem;
+  resize: vertical;
+}
+
+.error-message {
+  color: #b3261e;
+  font-weight: 700;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-block: 0.4rem;
+  cursor: pointer;
+
+  input {
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--color-teal);
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,266 @@
+<header class="page-header">
+  <div class="container">
+    <h1>{{ 'submit.title' | t }}</h1>
+    <p class="lead">{{ 'submit.intro' | t }}</p>
+  </div>
+</header>
+
+<div class="container section narrow">
+  @if (preview(); as listing) {
+    <h2 #previewHeading tabindex="-1">{{ 'submit.successTitle' | t }}</h2>
+    <div class="preview">
+      <app-listing-card [listing]="listing" />
+    </div>
+    <p class="callout">{{ 'submit.successText' | t: { email: contactEmail } }}</p>
+    <button type="button" class="btn btn-quiet" (click)="reset()">{{ 'submit.another' | t }}</button>
+  } @else {
+    <p class="notice"><app-icon name="info" />{{ 'submit.previewNotice' | t }}</p>
+
+    @if (submitted() && errors().length) {
+      <div
+        class="error-summary"
+        #errorSummary
+        tabindex="-1"
+        role="alert"
+        aria-labelledby="error-summary-title"
+      >
+        <h2 id="error-summary-title">{{ 'submit.errorSummaryTitle' | t }}</h2>
+        <ul>
+          @for (error of errors(); track error.name) {
+            <li>
+              <a [href]="'#f-' + error.name" (click)="focusField($event, error.name)">{{
+                error.message
+              }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <fieldset>
+        <legend><h2>{{ 'submit.sectionOrganisation' | t }}</h2></legend>
+
+        <div class="field">
+          <label class="label" for="f-organisation">{{ 'submit.organisation' | t }}</label>
+          @if (errorFor('organisation'); as msg) {
+            <p class="error-message" id="e-organisation">{{ msg }}</p>
+          }
+          <input
+            id="f-organisation"
+            class="input"
+            formControlName="organisation"
+            autocomplete="organization"
+            [attr.aria-invalid]="!!errorFor('organisation')"
+            [attr.aria-describedby]="errorFor('organisation') ? 'e-organisation' : null"
+          />
+        </div>
+
+        <div class="field">
+          <label class="label" for="f-contactEmail">{{ 'submit.contactEmail' | t }}</label>
+          <p class="hint" id="h-contactEmail">{{ 'submit.contactEmailHint' | t }}</p>
+          @if (errorFor('contactEmail'); as msg) {
+            <p class="error-message" id="e-contactEmail">{{ msg }}</p>
+          }
+          <input
+            id="f-contactEmail"
+            class="input"
+            type="email"
+            formControlName="contactEmail"
+            autocomplete="email"
+            spellcheck="false"
+            [attr.aria-invalid]="!!errorFor('contactEmail')"
+            [attr.aria-describedby]="
+              'h-contactEmail' + (errorFor('contactEmail') ? ' e-contactEmail' : '')
+            "
+          />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><h2>{{ 'submit.sectionListing' | t }}</h2></legend>
+
+        <div class="field">
+          <label class="label" for="f-type">{{ 'submit.type' | t }}</label>
+          @if (errorFor('type'); as msg) {
+            <p class="error-message" id="e-type">{{ msg }}</p>
+          }
+          <select
+            id="f-type"
+            class="select"
+            formControlName="type"
+            [attr.aria-invalid]="!!errorFor('type')"
+            [attr.aria-describedby]="errorFor('type') ? 'e-type' : null"
+          >
+            <option value="" disabled></option>
+            @for (type of types; track type) {
+              <option [value]="type">{{ 'sections.' + type + '.title' | t }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="f-title">{{ 'submit.listingTitle' | t }}</label>
+          <p class="hint" id="h-title">{{ 'submit.listingTitleHint' | t }}</p>
+          @if (errorFor('title'); as msg) {
+            <p class="error-message" id="e-title">{{ msg }}</p>
+          }
+          <input
+            id="f-title"
+            class="input"
+            formControlName="title"
+            [attr.aria-invalid]="!!errorFor('title')"
+            [attr.aria-describedby]="'h-title' + (errorFor('title') ? ' e-title' : '')"
+          />
+        </div>
+
+        <div class="field">
+          <label class="label" for="f-description">{{ 'submit.description' | t }}</label>
+          <p class="hint" id="h-description">
+            {{ 'submit.descriptionHint' | t: { max: descriptionMax } }}
+          </p>
+          @if (errorFor('description'); as msg) {
+            <p class="error-message" id="e-description">{{ msg }}</p>
+          }
+          <textarea
+            id="f-description"
+            class="textarea"
+            formControlName="description"
+            rows="5"
+            [attr.aria-invalid]="!!errorFor('description')"
+            [attr.aria-describedby]="
+              'h-description' + (errorFor('description') ? ' e-description' : '')
+            "
+          ></textarea>
+          <p class="hint counter" [class.over]="descriptionLength().length > descriptionMax">
+            {{ descriptionLength().length }} / {{ descriptionMax }}
+          </p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="f-category">{{ 'filters.category' | t }}</label>
+          @if (errorFor('category'); as msg) {
+            <p class="error-message" id="e-category">{{ msg }}</p>
+          }
+          <select
+            id="f-category"
+            class="select"
+            formControlName="category"
+            [attr.aria-invalid]="!!errorFor('category')"
+            [attr.aria-describedby]="errorFor('category') ? 'e-category' : null"
+          >
+            <option value="" disabled></option>
+            @for (cat of categoriesFor(selectedType()); track cat) {
+              <option [value]="cat">{{ 'categories.' + selectedType() + '.' + cat | t }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="f-region">{{ 'submit.region' | t }}</label>
+          @if (errorFor('region'); as msg) {
+            <p class="error-message" id="e-region">{{ msg }}</p>
+          }
+          <select
+            id="f-region"
+            class="select"
+            formControlName="region"
+            [attr.aria-invalid]="!!errorFor('region')"
+            [attr.aria-describedby]="errorFor('region') ? 'e-region' : null"
+          >
+            <option value="" disabled></option>
+            <option value="uk-wide">{{ 'common.ukWide' | t }}</option>
+            @for (region of regions; track region.id) {
+              <option [value]="region.id">{{ region.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="f-venue">{{ 'submit.venue' | t }}</label>
+          <input id="f-venue" class="input" formControlName="venue" />
+        </div>
+
+        <div class="field">
+          <label class="label" for="f-schedule">{{ 'submit.schedule' | t }}</label>
+          <p class="hint" id="h-schedule">{{ 'submit.scheduleHint' | t }}</p>
+          @if (errorFor('schedule'); as msg) {
+            <p class="error-message" id="e-schedule">{{ msg }}</p>
+          }
+          <input
+            id="f-schedule"
+            class="input"
+            formControlName="schedule"
+            [attr.aria-invalid]="!!errorFor('schedule')"
+            [attr.aria-describedby]="'h-schedule' + (errorFor('schedule') ? ' e-schedule' : '')"
+          />
+        </div>
+
+        <fieldset
+          class="field"
+          [attr.aria-describedby]="errorFor('cost') ? 'e-cost' : null"
+        >
+          <legend class="label">{{ 'submit.cost' | t }}</legend>
+          @if (errorFor('cost'); as msg) {
+            <p class="error-message" id="e-cost">{{ msg }}</p>
+          }
+          <label class="choice">
+            <input id="f-cost" type="radio" formControlName="cost" value="free" />
+            {{ 'common.free' | t }}
+          </label>
+          <label class="choice">
+            <input type="radio" formControlName="cost" value="low-cost" />
+            {{ 'common.lowCost' | t }}
+          </label>
+        </fieldset>
+
+        <div class="field">
+          <label class="label" for="f-costNote">{{ 'submit.costNote' | t }}</label>
+          <p class="hint" id="h-costNote">{{ 'submit.costNoteHint' | t }}</p>
+          <input
+            id="f-costNote"
+            class="input"
+            formControlName="costNote"
+            aria-describedby="h-costNote"
+          />
+        </div>
+
+        <div class="field">
+          <label class="label" for="f-link">{{ 'submit.link' | t }}</label>
+          @if (errorFor('link'); as msg) {
+            <p class="error-message" id="e-link">{{ msg }}</p>
+          }
+          <input
+            id="f-link"
+            class="input"
+            type="url"
+            formControlName="link"
+            inputmode="url"
+            spellcheck="false"
+            placeholder="https://"
+            [attr.aria-invalid]="!!errorFor('link')"
+            [attr.aria-describedby]="errorFor('link') ? 'e-link' : null"
+          />
+        </div>
+
+        <div class="field">
+          @if (errorFor('confirm'); as msg) {
+            <p class="error-message" id="e-confirm">{{ msg }}</p>
+          }
+          <label class="choice">
+            <input
+              id="f-confirm"
+              type="checkbox"
+              formControlName="confirm"
+              [attr.aria-invalid]="!!errorFor('confirm')"
+              [attr.aria-describedby]="errorFor('confirm') ? 'e-confirm' : null"
+            />
+            {{ 'submit.confirm' | t }}
+          </label>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary">{{ 'submit.send' | t }}</button>
+    </form>
+  }
+</div>

@@ -1,0 +1,96 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>{{ 'home.heroTitle' | t }}</h1>
+      <p class="lead">{{ 'home.heroText' | t }}</p>
+      <app-location-picker size="large" />
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="blob blob-sun"></span>
+      <span class="blob blob-clay"></span>
+      <span class="blob blob-leaf"></span>
+      <span class="blob blob-teal"></span>
+    </div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="sections-title">
+  <h2 id="sections-title">{{ 'home.sectionsTitle' | t }}</h2>
+  <ul class="tiles">
+    @for (tile of tiles; track tile.key) {
+      <li [class]="'theme-' + tile.key">
+        <a class="tile" [routerLink]="tile.path">
+          <span class="tile-icon"><app-icon [name]="tile.icon" /></span>
+          <span class="tile-title">{{ 'sections.' + tile.key + '.title' | t }}</span>
+          <span class="tile-text">{{ 'sections.' + tile.key + '.tile' | t }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="band theme-activities" aria-labelledby="upcoming-title">
+  <div class="container section">
+    <div class="section-head">
+      <h2 id="upcoming-title">
+        @if (location.region(); as region) {
+          {{ 'home.comingUpIn' | t: { area: region.name } }}
+        } @else {
+          {{ 'home.comingUpTitle' | t }}
+        }
+      </h2>
+      <a routerLink="/activities" class="see-all">
+        {{ 'home.seeAllActivities' | t }}
+        <app-icon name="arrow" />
+      </a>
+    </div>
+    @if (upcoming().length) {
+      <ul class="grid-cards plain-list">
+        @for (listing of upcoming(); track listing.id) {
+          <li><app-listing-card [listing]="listing" /></li>
+        }
+      </ul>
+    } @else {
+      <p>{{ 'home.comingUpNone' | t }}</p>
+    }
+  </div>
+</section>
+
+@if (highlights().length) {
+  <section class="container section theme-information" aria-labelledby="updates-title">
+    <div class="section-head">
+      <h2 id="updates-title">{{ 'home.updatesTitle' | t }}</h2>
+      <a routerLink="/information" class="see-all">
+        {{ 'home.seeAllInformation' | t }}
+        <app-icon name="arrow" />
+      </a>
+    </div>
+    <ul class="updates plain-list">
+      @for (article of highlights(); track article.id) {
+        <li class="update">
+          <span class="chip">{{ 'information.categories.' + article.category | t }}</span>
+          <h3>
+            <a routerLink="/information" [fragment]="article.id">{{ article.title }}</a>
+          </h3>
+          <p>{{ article.summary }}</p>
+          <p class="updated">
+            {{ 'information.updated' | t: { date: (article.updated | date: 'd MMMM y') ?? '' } }}
+          </p>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+<section class="container" aria-labelledby="org-title">
+  <div class="org">
+    <div>
+      <h2 id="org-title">{{ 'home.orgTitle' | t }}</h2>
+      <p>{{ 'home.orgText' | t }}</p>
+    </div>
+    <a class="btn btn-primary" routerLink="/submit">
+      {{ 'home.orgCta' | t }}
+      <app-icon name="arrow" />
+    </a>
+  </div>
+</section>
