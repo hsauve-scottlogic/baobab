@@ -38,7 +38,23 @@
           </li>
         }
       </ul>
-      <a routerLink="/submit" class="btn btn-sun submit-link">{{ 'nav.submit' | t }}</a>
+      <div class="org-links">
+        @if (auth.isAdmin()) {
+          <a routerLink="/admin" routerLinkActive="active" ariaCurrentWhenActive="page">
+            {{ 'nav.admin' | t }}
+          </a>
+        }
+        @if (auth.signedIn()) {
+          <a routerLink="/account" routerLinkActive="active" ariaCurrentWhenActive="page">
+            {{ 'nav.account' | t }}
+          </a>
+        } @else {
+          <a routerLink="/login" routerLinkActive="active" ariaCurrentWhenActive="page">
+            {{ 'nav.signIn' | t }}
+          </a>
+        }
+        <a routerLink="/submit" class="btn btn-sun submit-link">{{ 'nav.submit' | t }}</a>
+      </div>
     </div>
   </nav>
 </header>

@@ -26,8 +26,8 @@
 
   --color-focus: #f2b33d;
 
-  --font-body: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans',
-    sans-serif;
+  --font-body:
+    'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
 
   --radius-sm: 0.5rem;
   --radius: 1rem;
@@ -290,6 +290,27 @@ svg {
 }
 .badge-free {
   background: var(--color-sun);
+}
+
+/* Moderation state of a listing (My listings, Review queue) */
+.status {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.status-pending {
+  background: var(--color-sun-tint);
+  color: var(--color-text);
+}
+.status-approved {
+  background: var(--color-leaf-tint);
+  color: var(--color-leaf);
+}
+.status-rejected {
+  background: var(--color-clay-tint);
+  color: var(--color-clay);
 }
 
 .callout {

@@ -1,0 +1,99 @@
+<header class="page-header">
+  <div class="container">
+    <h1>{{ 'admin.title' | t }}</h1>
+    <p class="lead">{{ 'admin.lead' | t }}</p>
+  </div>
+</header>
+
+<div class="container section">
+  <p class="visually-hidden" role="status">{{ message() }}</p>
+
+  @if (loadError()) {
+    <p class="callout" role="alert">{{ 'common.loadError' | t }}</p>
+  } @else if (queue(); as items) {
+    <h2 #queueHeading tabindex="-1">
+      {{
+        items.length === 1
+          ? ('admin.countOne' | t)
+          : ('admin.countMany' | t: { count: items.length })
+      }}
+    </h2>
+
+    @if (message()) {
+      <p class="done" aria-hidden="true">{{ message() }}</p>
+    }
+    @if (actionError()) {
+      <p class="callout" role="alert">{{ 'admin.actionError' | t }}</p>
+    }
+
+    @if (items.length) {
+      <ul class="queue">
+        @for (item of items; track item.id) {
+          <li class="entry">
+            <app-listing-card [listing]="item" />
+            <div class="review">
+              <p class="meta">
+                <span class="status status-pending">{{ 'status.pending' | t }}</span>
+                {{ 'admin.sent' | t: { date: (item.createdAt | date: 'd MMMM y, HH:mm') ?? '' } }}
+              </p>
+
+              @if (rejectingId() === item.id) {
+                <form (ngSubmit)="reject(item)">
+                  <div class="field">
+                    <label class="label" [for]="'reason-' + item.id">
+                      {{ 'admin.rejectReason' | t }}
+                    </label>
+                    <p class="hint" [id]="'reason-hint-' + item.id">
+                      {{ 'admin.rejectReasonHint' | t }}
+                    </p>
+                    <textarea
+                      #reasonField
+                      class="textarea"
+                      rows="3"
+                      maxlength="500"
+                      name="reason"
+                      [id]="'reason-' + item.id"
+                      [attr.aria-describedby]="'reason-hint-' + item.id"
+                      [(ngModel)]="reason"
+                    ></textarea>
+                  </div>
+                  <div class="actions">
+                    <button type="submit" class="btn btn-reject" [disabled]="busyId() === item.id">
+                      {{ 'admin.confirmReject' | t }}
+                    </button>
+                    <button type="button" class="btn btn-quiet" (click)="cancelReject()">
+                      {{ 'admin.cancel' | t }}
+                    </button>
+                  </div>
+                </form>
+              } @else {
+                <div class="actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    [disabled]="busyId() === item.id"
+                    (click)="approve(item)"
+                  >
+                    {{ 'admin.approve' | t }}<span class="visually-hidden">: {{ item.title }}</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-quiet"
+                    [disabled]="busyId() === item.id"
+                    (click)="startReject(item)"
+                  >
+                    {{ 'admin.reject' | t }}<span class="visually-hidden">: {{ item.title }}</span>
+                  </button>
+                </div>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>{{ 'admin.empty' | t }}</p>
+    }
+  } @else {
+    <p>{{ 'common.loading' | t }}</p>
+  }
+</div>

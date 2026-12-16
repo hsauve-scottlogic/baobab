@@ -1,10 +1,11 @@
 import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { LocationService } from '../../core/location.service';
 import { Listing } from '../../core/models';
 import { ListingsPage } from './listings-page';
+import { createFakeAuth, createFakeListingsApi, provideFakes } from '../../../testing/fakes';
 
 const listing = (id: string, region: string, title: string): Listing => ({
   id,
@@ -23,21 +24,25 @@ describe('ListingsPage', () => {
     localStorage.clear();
     TestBed.configureTestingModule({
       imports: [ListingsPage],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideFakes(
+          createFakeAuth({ signedIn: false }),
+          createFakeListingsApi([
+            listing('1', 'london', 'Dance in London'),
+            listing('2', 'glasgow', 'Swim in Glasgow'),
+            listing('3', 'uk-wide', 'Online yoga'),
+          ]),
+        ),
+      ],
     });
   });
 
   async function render() {
     const fixture = TestBed.createComponent(ListingsPage);
     fixture.componentRef.setInput('type', 'activities');
-    await fixture.whenStable();
-    TestBed.inject(HttpTestingController)
-      .expectOne('data/activities.json')
-      .flush([
-        listing('1', 'london', 'Dance in London'),
-        listing('2', 'glasgow', 'Swim in Glasgow'),
-        listing('3', 'uk-wide', 'Online yoga'),
-      ]);
     await fixture.whenStable();
     return fixture;
   }

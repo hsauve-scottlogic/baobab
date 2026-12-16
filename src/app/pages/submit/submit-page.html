@@ -1,20 +1,56 @@
 <header class="page-header">
   <div class="container">
-    <h1>{{ 'submit.title' | t }}</h1>
+    <h1>{{ (editing() ? 'submit.editTitle' : 'submit.title') | t }}</h1>
     <p class="lead">{{ 'submit.intro' | t }}</p>
   </div>
 </header>
 
 <div class="container section narrow">
-  @if (preview(); as listing) {
-    <h2 #previewHeading tabindex="-1">{{ 'submit.successTitle' | t }}</h2>
+  @if (editLoad() === 'loading') {
+    <p>{{ 'common.loading' | t }}</p>
+  } @else if (editLoad() === 'missing') {
+    <p class="callout" role="alert">{{ 'submit.loadError' | t }}</p>
+    <a class="btn btn-quiet" routerLink="/account">{{ 'submit.myListings' | t }}</a>
+  } @else if (step() === 'sent') {
+    @let live = sentStatus() === 'approved';
+    <div role="status">
+      <h2 #stepHeading tabindex="-1">
+        {{ (live ? 'submit.publishedTitle' : 'submit.sentTitle') | t }}
+      </h2>
+      <p>{{ (live ? 'submit.publishedText' : 'submit.sentText') | t }}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/account">{{ 'submit.myListings' | t }}</a>
+      <button type="button" class="btn btn-quiet" (click)="another()">
+        {{ 'submit.another' | t }}
+      </button>
+    </div>
+  } @else if (step() === 'preview' && preview(); as listing) {
+    <h2 #stepHeading tabindex="-1">{{ 'submit.previewTitle' | t }}</h2>
+    <p>{{ 'submit.previewText' | t }}</p>
     <div class="preview">
       <app-listing-card [listing]="listing" />
     </div>
-    <p class="callout">{{ 'submit.successText' | t: { email: contactEmail } }}</p>
-    <button type="button" class="btn btn-quiet" (click)="reset()">{{ 'submit.another' | t }}</button>
+    <p class="notice">
+      <app-icon name="info" />{{ (trusted() ? 'submit.trustedNotice' : 'submit.reviewNotice') | t }}
+    </p>
+    @if (sendError(); as msg) {
+      <p class="callout" role="alert">{{ msg }}</p>
+    }
+    <div class="actions">
+      <button type="button" class="btn btn-primary" [disabled]="sending()" (click)="send()">
+        {{
+          (sending() ? 'submit.sending' : trusted() ? 'submit.publish' : 'submit.sendForReview') | t
+        }}
+      </button>
+      <button type="button" class="btn btn-quiet" [disabled]="sending()" (click)="change()">
+        {{ 'submit.change' | t }}
+      </button>
+    </div>
   } @else {
-    <p class="notice"><app-icon name="info" />{{ 'submit.previewNotice' | t }}</p>
+    <p class="notice">
+      <app-icon name="info" />{{ (trusted() ? 'submit.trustedNotice' : 'submit.reviewNotice') | t }}
+    </p>
 
     @if (submitted() && errors().length) {
       <div
@@ -39,7 +75,9 @@
 
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <fieldset>
-        <legend><h2>{{ 'submit.sectionOrganisation' | t }}</h2></legend>
+        <legend>
+          <h2>{{ 'submit.sectionOrganisation' | t }}</h2>
+        </legend>
 
         <div class="field">
           <label class="label" for="f-organisation">{{ 'submit.organisation' | t }}</label>
@@ -78,7 +116,9 @@
       </fieldset>
 
       <fieldset>
-        <legend><h2>{{ 'submit.sectionListing' | t }}</h2></legend>
+        <legend>
+          <h2>{{ 'submit.sectionListing' | t }}</h2>
+        </legend>
 
         <div class="field">
           <label class="label" for="f-type">{{ 'submit.type' | t }}</label>
@@ -178,7 +218,21 @@
 
         <div class="field">
           <label class="label" for="f-venue">{{ 'submit.venue' | t }}</label>
-          <input id="f-venue" class="input" formControlName="venue" />
+          @if (errorFor('venue'); as msg) {
+            <p class="error-message" id="e-venue">{{ msg }}</p>
+          }
+          <input
+            id="f-venue"
+            class="input"
+            formControlName="venue"
+            [attr.aria-invalid]="!!errorFor('venue')"
+            [attr.aria-describedby]="errorFor('venue') ? 'e-venue' : null"
+          />
+        </div>
+
+        <div class="field honeypot" aria-hidden="true">
+          <label for="f-website">{{ 'submit.honeypot' | t }}</label>
+          <input id="f-website" formControlName="website" tabindex="-1" autocomplete="off" />
         </div>
 
         <div class="field">
@@ -196,10 +250,7 @@
           />
         </div>
 
-        <fieldset
-          class="field"
-          [attr.aria-describedby]="errorFor('cost') ? 'e-cost' : null"
-        >
+        <fieldset class="field" [attr.aria-describedby]="errorFor('cost') ? 'e-cost' : null">
           <legend class="label">{{ 'submit.cost' | t }}</legend>
           @if (errorFor('cost'); as msg) {
             <p class="error-message" id="e-cost">{{ msg }}</p>

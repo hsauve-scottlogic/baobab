@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard, authGuard } from './core/auth.guard';
 import { ListingType } from './core/models';
 import { HomePage } from './pages/home/home-page';
 
@@ -33,12 +34,29 @@ export const routes: Routes = [
   {
     path: 'submit',
     loadComponent: () => import('./pages/submit/submit-page').then((m) => m.SubmitPage),
+    canActivate: [authGuard],
     title: 'submit.title',
   },
   {
+    path: 'login',
+    loadComponent: () => import('./pages/login/login-page').then((m) => m.LoginPage),
+    title: 'auth.title',
+  },
+  {
+    path: 'account',
+    loadComponent: () => import('./pages/account/account-page').then((m) => m.AccountPage),
+    canActivate: [authGuard],
+    title: 'account.title',
+  },
+  {
+    path: 'admin',
+    loadComponent: () => import('./pages/admin/admin-page').then((m) => m.AdminPage),
+    canActivate: [adminGuard],
+    title: 'admin.title',
+  },
+  {
     path: '**',
-    loadComponent: () =>
-      import('./pages/not-found/not-found-page').then((m) => m.NotFoundPage),
+    loadComponent: () => import('./pages/not-found/not-found-page').then((m) => m.NotFoundPage),
     title: 'notFound.title',
   },
 ];

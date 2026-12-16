@@ -2,6 +2,9 @@ export type ListingType = 'activities' | 'volunteering' | 'education';
 
 export type Cost = 'free' | 'low-cost';
 
+/** Moderation state. Only `approved` listings are public. */
+export type ListingStatus = 'pending' | 'approved' | 'rejected';
+
 /** Region id used for listings that apply everywhere (national schemes, online sessions). */
 export const UK_WIDE = 'uk-wide';
 
@@ -32,6 +35,29 @@ export interface Listing {
   costNote?: string;
   link?: string;
   contactEmail?: string;
+}
+
+/** The fields an organisation fills in; everything else is set by the database. */
+export type ListingInput = Omit<Listing, 'id'>;
+
+/** A listing as its owner or an admin sees it, with its moderation state. */
+export interface ModeratedListing extends Listing {
+  status: ListingStatus;
+  /** Shown to the owner when an admin rejects the listing. */
+  rejectionReason?: string;
+  /** ISO timestamp. */
+  createdAt: string;
+}
+
+export type Role = 'submitter' | 'admin';
+
+/** A signed-in organisation's account. */
+export interface Profile {
+  id: string;
+  organisationName: string;
+  role: Role;
+  /** Trusted organisations' listings are published without review. */
+  trusted: boolean;
 }
 
 export type InfoCategory = 'legal' | 'housing' | 'rights' | 'health' | 'money';

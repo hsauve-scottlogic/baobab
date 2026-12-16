@@ -1,0 +1,88 @@
+<header class="page-header">
+  <div class="container">
+    <h1>{{ 'account.title' | t }}</h1>
+    <p class="lead">{{ 'account.signedInAs' | t: { email: auth.email() ?? '' } }}</p>
+  </div>
+</header>
+
+<div class="container section layout">
+  <section aria-labelledby="listings-title">
+    <div class="heading-row">
+      <h2 id="listings-title">{{ 'account.listingsTitle' | t }}</h2>
+      <a class="btn btn-sun" routerLink="/submit">{{ 'account.add' | t }}</a>
+    </div>
+    <p class="notice">{{ (trusted() ? 'account.trusted' : 'account.reviewNote') | t }}</p>
+
+    @if (loadError()) {
+      <p class="callout" role="alert">{{ 'common.loadError' | t }}</p>
+    } @else if (listings(); as items) {
+      @if (items.length) {
+        <ul class="items">
+          @for (item of items; track item.id) {
+            <li class="item" [class]="'theme-' + item.type">
+              <div class="item-head">
+                <span class="chip">{{ 'sections.' + item.type + '.title' | t }}</span>
+                <span class="status" [class]="'status-' + item.status">
+                  {{ 'status.' + item.status | t }}
+                </span>
+              </div>
+              <h3>{{ item.title }}</h3>
+              <p class="meta">
+                {{ 'account.sent' | t: { date: (item.createdAt | date: 'd MMMM y') ?? '' } }}
+              </p>
+              @if (item.status === 'rejected') {
+                <p class="reason">
+                  {{
+                    item.rejectionReason
+                      ? ('account.reason' | t: { reason: item.rejectionReason })
+                      : ('account.noReason' | t)
+                  }}
+                </p>
+              }
+              <a class="btn btn-quiet" routerLink="/submit" [queryParams]="{ edit: item.id }">
+                {{ 'account.edit' | t }}<span class="visually-hidden">: {{ item.title }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p>{{ 'account.empty' | t }}</p>
+      }
+    } @else {
+      <p>{{ 'common.loading' | t }}</p>
+    }
+  </section>
+
+  <aside aria-labelledby="org-title" class="side">
+    <h2 id="org-title">{{ 'account.orgTitle' | t }}</h2>
+    <form [formGroup]="orgForm" (ngSubmit)="saveOrgName()" novalidate>
+      <div class="field">
+        <label class="label" for="f-orgName">{{ 'account.orgName' | t }}</label>
+        <p class="hint" id="h-orgName">{{ 'account.orgNameHint' | t }}</p>
+        <input
+          id="f-orgName"
+          class="input"
+          autocomplete="organization"
+          maxlength="120"
+          aria-describedby="h-orgName"
+          formControlName="orgName"
+        />
+      </div>
+      <div class="save-row">
+        <button type="submit" class="btn btn-primary" [disabled]="saveState() === 'saving'">
+          {{ 'account.save' | t }}
+        </button>
+        <p role="status" class="save-status">
+          @if (saveState() === 'saved') {
+            {{ 'account.saved' | t }}
+          } @else if (saveState() === 'failed') {
+            <span class="error-message">{{ 'account.saveError' | t }}</span>
+          }
+        </p>
+      </div>
+    </form>
+    <button type="button" class="btn btn-quiet sign-out" (click)="signOut()">
+      {{ 'account.signOut' | t }}
+    </button>
+  </aside>
+</div>
