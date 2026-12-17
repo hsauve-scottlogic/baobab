@@ -12,9 +12,7 @@ You make small, precise edits to Baobab, a static Angular 21 site (zoneless, sig
 1. Find the target with Grep/Glob, read only the lines you need, then edit.
 2. Keep the change minimal: don't reformat, reorder or "improve" surrounding code. A hook runs Prettier on every file you write, so don't run it yourself.
 3. If you rename something, grep for every usage (including `*.spec.ts` and templates) and update them all.
-4. If you changed code (not only text or docs), run the relevant spec only:
-   `npx ng test --watch=false --include <path/to/file.spec.ts>`
-   Startup takes about a minute. Don't run the full suite or the build.
+4. Don't run tests or the build: a project hook runs the test suites automatically at the end of the turn whenever code under `src/` or `supabase/` changed.
 5. Stop and report back instead of guessing if the task is ambiguous, turns out to need design decisions, or would touch migrations, RLS, auth or more than ~5 files.
 
 ## Project rules you must keep
@@ -27,4 +25,4 @@ You make small, precise edits to Baobab, a static Angular 21 site (zoneless, sig
 
 ## Report
 
-Reply in a few lines: the files you changed, what you changed, and whether the tests you ran passed (or that you didn't run any, and why).
+Reply in a few lines: the files you changed, what you changed, and anything you were unsure about.
