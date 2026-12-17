@@ -9,8 +9,8 @@ h2[tabindex='-1']:focus {
 .done {
   padding: 0.75rem 1rem;
   border-radius: var(--radius-sm);
-  background: var(--color-leaf-tint);
-  color: var(--color-leaf);
+  background: var(--color-moss-tint);
+  color: var(--color-moss);
   font-weight: 700;
 }
 
@@ -50,7 +50,7 @@ h2[tabindex='-1']:focus {
 }
 
 .btn-reject {
-  background: var(--color-clay);
+  background: var(--color-terracotta);
   color: #fff;
 
   &:hover {

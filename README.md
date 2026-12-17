@@ -82,7 +82,7 @@ Listing and article content in `public/data/` is not translated by this mechanis
 
 ## Design
 
-- **Palette:** warm cream background, deep teal as the calm anchor colour, and each section with its own colour: clay for Activities, leaf green for Volunteer, teal for Education and plum for Information. Sun yellow is used for highlights. Every text and background pairing meets WCAG AA contrast. The tokens are at the top of `src/styles.scss`.
+- **Palette:** clean and calming, with a little playfulness: forest and moss greens on a warm linen background, lifted by terracotta and apricot. The tokens are at the top of `src/styles.scss`. Each colour's role and contrast ratio is in `WEBSITE_SPEC.md` §5. Every text and background pairing must meet WCAG AA, so recheck contrast if you change a colour.
 - **Font:** Nunito, self-hosted via `@fontsource-variable/nunito`, so no requests go to Google. It falls back to system fonts for other scripts.
 - **Accessibility:** skip link, focus moves to the new page after navigation, visible focus rings, labelled form fields with an error summary, `aria-live` result counts, and respect for reduced-motion settings.
 - **Privacy:** no analytics or cookies. The only requests outside the site go to Baobab's own Supabase project. Visitors' chosen area is kept on their device; signed-in organisations' sessions are kept in `localStorage`.

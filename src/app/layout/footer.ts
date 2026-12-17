@@ -10,7 +10,7 @@ import { TranslatePipe } from '../i18n/translate.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .footer {
-      background: var(--color-teal-deep);
+      background: var(--color-forest-deep);
       color: #fff;
       padding-block: 3rem 2rem;
       margin-block-start: 4rem;
@@ -30,7 +30,7 @@ import { TranslatePipe } from '../i18n/translate.pipe';
     }
     h2 {
       font-size: 1.1rem;
-      color: var(--color-sun-tint);
+      color: var(--color-apricot-tint);
     }
     ul {
       list-style: none;
@@ -47,7 +47,7 @@ import { TranslatePipe } from '../i18n/translate.pipe';
       padding-block-start: 1.25rem;
       border-block-start: 1px solid rgb(255 255 255 / 20%);
       font-size: 0.9rem;
-      color: var(--color-sun-tint);
+      color: var(--color-apricot-tint);
     }
     .small p {
       margin-block-end: 0.3rem;

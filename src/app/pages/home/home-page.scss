@@ -10,7 +10,7 @@
 
 /* Hero ------------------------------------------------------------------ */
 .hero {
-  background: linear-gradient(160deg, var(--color-sun-tint) 0%, var(--color-bg) 70%);
+  background: linear-gradient(160deg, var(--color-apricot-tint) 0%, var(--color-bg) 70%);
   overflow: hidden;
 }
 
@@ -27,7 +27,7 @@
 }
 
 .hero-text h1 {
-  color: var(--color-teal-deep);
+  color: var(--color-forest-deep);
 }
 
 .hero-text .lead {
@@ -54,21 +54,21 @@
   opacity: 0.8;
 }
 
-.blob-sun {
+.blob-apricot {
   inset: 0 15% 30% 15%;
-  background: var(--color-sun);
+  background: var(--color-apricot);
 }
-.blob-clay {
+.blob-terracotta {
   inset: 35% 45% 0 0;
-  background: #e98a5c;
+  background: #e8875a;
 }
-.blob-leaf {
+.blob-moss {
   inset: 40% 0 5% 42%;
-  background: #8cc07a;
+  background: #9dbf86;
 }
-.blob-teal {
+.blob-forest {
   inset: 25% 28% 22% 28%;
-  background: #6fb8b1;
+  background: #6f9f84;
   opacity: 0.7;
 }
 
@@ -185,10 +185,10 @@
   gap: 1rem 2rem;
   padding: clamp(1.5rem, 4vw, 2.5rem);
   border-radius: var(--radius-lg);
-  background: var(--color-teal-tint);
+  background: var(--color-forest-tint);
 
   h2 {
-    color: var(--color-teal-deep);
+    color: var(--color-forest-deep);
     font-size: 1.5rem;
   }
 

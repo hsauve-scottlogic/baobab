@@ -27,7 +27,7 @@ let nextId = 0;
       white-space: nowrap;
     }
     app-icon {
-      color: var(--color-clay);
+      color: var(--color-terracotta);
     }
     select {
       min-inline-size: 10rem;

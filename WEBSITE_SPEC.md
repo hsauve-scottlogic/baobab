@@ -58,9 +58,7 @@ Currently, there is no single website that brings together the local activities 
 
 - **URL:** ``
 - **Purpose:**
-- **Sections (top to bottom):**
-  1.
-  2.
+- **Sections (top to bottom):** 1. 2.
 - **Primary call to action:**
 - **Content source:** ☐ Static / hardcoded ☐ Markdown files ☐ CMS ☐ API
 - **Notes / reference sites:**
@@ -72,22 +70,35 @@ Currently, there is no single website that brings together the local activities 
 ## 5. Visual Design
 
 **Overall feel (3–5 adjectives):**
-The design should be colorful and joyful but also calming.
+Clean, calm, warm and gently playful. Colourful and joyful, but never loud.
 
 **Inspiration / reference sites:**
 
-- <url> — what you like about it - TBC
-- **Branding assets:** ☐ Logo ☐ Brand guidelines ☐ None yet (please propose)
+- https://www.maisonlesgrandschenes.com/
+- https://www.designmill.in/
+- https://studiobruch.com/
+- https://huts.com/
 
-### Colour palette - TBC
+What we like about them: the clean style, and greens and oranges that feel calming while keeping a little playfulness.
 
-| Role         | Hex | Notes |
-| ------------ | --- | ----- |
-| Primary      | `#` |       |
-| Secondary    | `#` |       |
-| Background   | `#` |       |
-| Text         | `#` |       |
-| Accent / CTA | `#` |       |
+- **Branding assets:** ☐ Logo ☐ Brand guidelines ☒ None yet: a baobab mark in the palette below is in `src/app/shared/logo.ts`
+
+### Colour palette
+
+Tokens are defined at the top of `src/styles.scss`. Contrast ratios are WCAG 2 values.
+
+| Role         | Token                 | Hex       | Notes                                                                           |
+| ------------ | --------------------- | --------- | ------------------------------------------------------------------------------- |
+| Primary      | `--color-forest`      | `#2c5e47` | Links, nav bar, primary buttons, Education. 7.4:1 on surface, white on it 7.5:1 |
+| Primary deep | `--color-forest-deep` | `#1c3d2f` | Footer, hero heading                                                            |
+| Secondary    | `--color-terracotta`  | `#a6451a` | Activities. 4.9:1 on its tint `#fbe4d5`, white on it 6.0:1                      |
+| Secondary    | `--color-moss`        | `#4a6b2b` | Volunteer. 5.2:1 on its tint `#e8efda`                                          |
+| Secondary    | `--color-ochre`       | `#8a5612` | Information. 5.2:1 on its tint `#f7ead2`                                        |
+| Background   | `--color-bg`          | `#f7f3ea` | Warm linen; cards use `--color-surface` `#fffdf8`                               |
+| Text         | `--color-text`        | `#1f2b24` | 13.3:1 on background; muted text `#4f5b52` is 6.4:1                             |
+| Accent / CTA | `--color-apricot`     | `#f4a261` | CTA buttons, Free badge, focus ring. Dark text only (7.1:1)                     |
+
+Each section page uses its colour and tint through a `.theme-<type>` class.
 
 **Dark mode:** ☐ Yes ☐ No ☐ Follow system setting
 

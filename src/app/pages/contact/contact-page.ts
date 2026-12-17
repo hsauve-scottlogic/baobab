@@ -33,10 +33,10 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
       color: var(--theme);
     }
     .urgent {
-      border-block-start-color: var(--color-clay);
+      border-block-start-color: var(--color-terracotta);
     }
     .urgent h2 {
-      color: var(--color-clay);
+      color: var(--color-terracotta);
     }
   `,
   template: `

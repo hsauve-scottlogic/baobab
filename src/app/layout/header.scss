@@ -29,7 +29,7 @@
   font-size: 1.5rem;
   font-weight: 900;
   letter-spacing: -0.02em;
-  color: var(--color-teal);
+  color: var(--color-forest);
 }
 
 .brand-tagline {
@@ -43,7 +43,7 @@
 }
 
 .nav {
-  background: var(--color-teal);
+  background: var(--color-forest);
 }
 
 .nav-inner {
@@ -74,7 +74,7 @@
     }
 
     &.active {
-      border-block-end-color: var(--color-sun);
+      border-block-end-color: var(--color-apricot);
     }
   }
 }
@@ -97,7 +97,7 @@
     text-decoration-color: rgb(255 255 255 / 50%);
 
     &.active {
-      text-decoration-color: var(--color-sun);
+      text-decoration-color: var(--color-apricot);
       text-decoration-thickness: 0.15em;
     }
   }
@@ -152,7 +152,7 @@
       border-block-end: 0;
       border-inline-start: 4px solid transparent;
       &.active {
-        border-inline-start-color: var(--color-sun);
+        border-inline-start-color: var(--color-apricot);
       }
     }
   }
