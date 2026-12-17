@@ -35,6 +35,10 @@ Tests run in jsdom, and startup takes about a minute on this machine, so prefer 
 - **Theming.** Design tokens are at the top of `src/styles.scss`. Each section has a `.theme-<type>` class that sets `--theme-*` custom properties, and `ListingsPage` applies it through a host binding. Text and background colour pairings must keep WCAG AA contrast.
 - **Organisation flow.** `/login` (magic link; `?next=` is passed through `safePath()` to prevent open redirects), `/account` (own listings with status, org name), `/submit` (form → preview → send; `?edit=<id>` edits an own listing; hidden `website` honeypot), `/admin` (approve/reject queue). Forms use reactive `FormGroup`s — a bare `[formControl]` inside `<form>` won't fire `ngSubmit`.
 
+## Delegating small tasks
+
+To keep costs down, hand small, mechanical changes to the `quick-edit` subagent (`.claude/agents/quick-edit.md`, runs on Haiku). These include rewording text, fixing typos, renames, doc updates and small refactors that are already decided. Give it the exact change you want. Do the work yourself if it needs design, debugging, or changes to migrations, RLS or auth.
+
 ## Constraints
 
 - No analytics, cookies or third-party requests beyond the site's own Supabase project: the Nunito font is self-hosted via `@fontsource-variable/nunito`.
