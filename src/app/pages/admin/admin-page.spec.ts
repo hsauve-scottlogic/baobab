@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter } from '@angular/router';
 import { AdminPage } from './admin-page';
 import {
   createFakeAuth,
@@ -71,6 +71,23 @@ describe('AdminPage', () => {
 
     expect(reject).toHaveBeenCalledWith('a', 'This is not free');
     expect(titles(el)).toEqual(['Cinema tickets']);
+  });
+
+  it('moves to the admins section when opened from "Manage admins"', async () => {
+    TestBed.configureTestingModule({
+      imports: [AdminPage],
+      providers: [
+        provideRouter([]),
+        provideFakes(createFakeAuth({ admin: true }), api),
+        { provide: ActivatedRoute, useValue: { snapshot: { fragment: 'team-heading' } } },
+      ],
+    });
+    const fixture = TestBed.createComponent(AdminPage);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+
+    expect(document.activeElement?.id).toBe('team-heading');
+    fixture.nativeElement.remove();
   });
 
   it('keeps the listing and shows an error if the review fails', async () => {

@@ -13,12 +13,13 @@ import { AuthService } from '../../core/auth.service';
 import { ListingsApi } from '../../core/listings-api';
 import { ModeratedListing } from '../../core/models';
 import { TranslatePipe } from '../../i18n/translate.pipe';
+import { AdminShortcuts } from '../../shared/admin-shortcuts';
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'failed';
 
 @Component({
   selector: 'app-account-page',
-  imports: [DatePipe, ReactiveFormsModule, RouterLink, TranslatePipe],
+  imports: [AdminShortcuts, DatePipe, ReactiveFormsModule, RouterLink, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './account-page.html',
   styleUrl: './account-page.scss',

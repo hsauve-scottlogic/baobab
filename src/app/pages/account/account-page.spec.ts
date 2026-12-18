@@ -47,6 +47,12 @@ describe('AccountPage', () => {
     expect(api.mine).toHaveBeenCalledWith('user-1');
   });
 
+  it('shows admins the admin shortcuts', async () => {
+    auth = createFakeAuth({ admin: true });
+    const { el } = await render();
+    expect(el.querySelector('app-admin-shortcuts a[href="/admin"]')).not.toBeNull();
+  });
+
   it('saves the organisation name', async () => {
     const update = vi.spyOn(auth, 'updateOrganisationName');
     const { fixture, el } = await render();

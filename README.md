@@ -52,10 +52,12 @@ Visitors never need an account. Organisations sign in with an emailed link (no p
 
 These rules are enforced by the database's row-level security (`supabase/migrations/`), not by the website, so they hold even if someone calls the API directly. `npm run test:db` checks them.
 
-Admin and trusted status are set by hand, in the Supabase dashboard's SQL editor, after the person has signed in once:
+**Admins** are managed from the bottom of the `/admin` page: an admin can add someone by email (they must have signed in once) or remove another admin. An admin can't remove themselves, so there is always at least one.
+
+The first admin, and trusted status, are set by hand in the Supabase dashboard's SQL editor, after the person has signed in once:
 
 ```sql
--- Make someone an admin
+-- Make the first admin
 update public.profiles set role = 'admin'
 where id = (select id from auth.users where email = 'name@example.org');
 
@@ -94,5 +96,5 @@ Listing and article content in `public/data/` is not translated by this mechanis
 - [ ] Create the Supabase project (UK or EU region), apply the migration (`npx supabase link`, then `npx supabase db push --remote`; add `--include-seed` only if you want the sample listings), and put its URL and publishable key in `src/app/core/site.ts`.
 - [ ] In the Supabase dashboard, set the Site URL and redirect URLs (Authentication → URL Configuration) to the live domain, e.g. `https://baobab.example/**`.
 - [ ] Set up an email provider for sign-in emails (Authentication → SMTP). Supabase's built-in sender is only for testing and allows very few emails an hour.
-- [ ] Sign in once, then make the first admin (see above).
+- [ ] Sign in once, then make the first admin with SQL (see above). Add any other admins from `/admin`.
 - [ ] Choose hosting. Any static host works; configure it to serve `index.html` for unknown routes.

@@ -11,17 +11,19 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { ContentService } from '../../core/content.service';
 import { ListingsApi } from '../../core/listings-api';
 import { ModeratedListing } from '../../core/models';
 import { ListingCard } from '../../shared/listing-card';
+import { AdminTeam } from './admin-team';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 import { TranslationService } from '../../i18n/translation.service';
 
 /** Admins approve or reject pending listings, oldest first. */
 @Component({
   selector: 'app-admin-page',
-  imports: [DatePipe, FormsModule, ListingCard, TranslatePipe],
+  imports: [AdminTeam, DatePipe, FormsModule, ListingCard, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './admin-page.html',
   styleUrl: './admin-page.scss',
@@ -31,6 +33,7 @@ export class AdminPage implements OnInit {
   private readonly content = inject(ContentService);
   private readonly i18n = inject(TranslationService);
   private readonly injector = inject(Injector);
+  private readonly route = inject(ActivatedRoute);
   private readonly reasonField = viewChild<ElementRef<HTMLTextAreaElement>>('reasonField');
   private readonly queueHeading = viewChild<ElementRef<HTMLElement>>('queueHeading');
 
@@ -49,6 +52,13 @@ export class AdminPage implements OnInit {
       this.queue.set(await this.api.pending());
     } catch {
       this.loadError.set(true);
+    }
+    // "Manage admins" links to #team-heading. The router scrolls there straight away, before the
+    // queue above has loaded and pushed it down, so go there again now.
+    if (this.route.snapshot.fragment === 'team-heading') {
+      afterNextRender(() => document.getElementById('team-heading')?.focus(), {
+        injector: this.injector,
+      });
     }
   }
 

@@ -1,0 +1,58 @@
+:host {
+  display: block;
+  margin-block-start: 3rem;
+  padding-block-start: 2rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+h2[tabindex='-1']:focus {
+  outline: none;
+}
+
+.done {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-moss-tint);
+  color: var(--color-moss);
+  font-weight: 700;
+}
+
+.people {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+}
+
+.person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.email {
+  overflow-wrap: anywhere;
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.add {
+  max-inline-size: 36rem;
+}
+
+.btn-remove {
+  background: var(--color-terracotta);
+  color: #fff;
+
+  &:hover {
+    filter: brightness(0.9);
+  }
+}

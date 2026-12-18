@@ -53,36 +53,40 @@
     }
   </section>
 
-  <aside aria-labelledby="org-title" class="side">
-    <h2 id="org-title">{{ 'account.orgTitle' | t }}</h2>
-    <form [formGroup]="orgForm" (ngSubmit)="saveOrgName()" novalidate>
-      <div class="field">
-        <label class="label" for="f-orgName">{{ 'account.orgName' | t }}</label>
-        <p class="hint" id="h-orgName">{{ 'account.orgNameHint' | t }}</p>
-        <input
-          id="f-orgName"
-          class="input"
-          autocomplete="organization"
-          maxlength="120"
-          aria-describedby="h-orgName"
-          formControlName="orgName"
-        />
-      </div>
-      <div class="save-row">
-        <button type="submit" class="btn btn-primary" [disabled]="saveState() === 'saving'">
-          {{ 'account.save' | t }}
-        </button>
-        <p role="status" class="save-status">
-          @if (saveState() === 'saved') {
-            {{ 'account.saved' | t }}
-          } @else if (saveState() === 'failed') {
-            <span class="error-message">{{ 'account.saveError' | t }}</span>
-          }
-        </p>
-      </div>
-    </form>
-    <button type="button" class="btn btn-quiet sign-out" (click)="signOut()">
-      {{ 'account.signOut' | t }}
-    </button>
-  </aside>
+  <div class="side-col">
+    <app-admin-shortcuts />
+
+    <aside aria-labelledby="org-title" class="side">
+      <h2 id="org-title">{{ 'account.orgTitle' | t }}</h2>
+      <form [formGroup]="orgForm" (ngSubmit)="saveOrgName()" novalidate>
+        <div class="field">
+          <label class="label" for="f-orgName">{{ 'account.orgName' | t }}</label>
+          <p class="hint" id="h-orgName">{{ 'account.orgNameHint' | t }}</p>
+          <input
+            id="f-orgName"
+            class="input"
+            autocomplete="organization"
+            maxlength="120"
+            aria-describedby="h-orgName"
+            formControlName="orgName"
+          />
+        </div>
+        <div class="save-row">
+          <button type="submit" class="btn btn-primary" [disabled]="saveState() === 'saving'">
+            {{ 'account.save' | t }}
+          </button>
+          <p role="status" class="save-status">
+            @if (saveState() === 'saved') {
+              {{ 'account.saved' | t }}
+            } @else if (saveState() === 'failed') {
+              <span class="error-message">{{ 'account.saveError' | t }}</span>
+            }
+          </p>
+        </div>
+      </form>
+      <button type="button" class="btn btn-quiet sign-out" (click)="signOut()">
+        {{ 'account.signOut' | t }}
+      </button>
+    </aside>
+  </div>
 </div>

@@ -60,6 +60,12 @@ export interface Profile {
   trusted: boolean;
 }
 
+/** Someone with the admin role, as shown on the admin page. */
+export interface AdminUser {
+  id: string;
+  email: string;
+}
+
 export type InfoCategory = 'legal' | 'housing' | 'rights' | 'health' | 'money';
 
 export interface InfoSource {

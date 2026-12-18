@@ -35,41 +35,29 @@
   margin-block-end: 1.75rem;
 }
 
-/* Overlapping soft circles: warm, layered, like people gathered together. */
+/* The Baobab tree, large, on a soft surface circle. */
 .hero-art {
-  position: relative;
+  display: grid;
+  place-items: center;
   aspect-ratio: 1;
-  max-inline-size: 22rem;
-  justify-self: center;
+  max-inline-size: 20rem;
   inline-size: 100%;
+  justify-self: center;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  --logo-size: 82%;
+
+  app-logo {
+    inline-size: 100%;
+    block-size: 100%;
+    justify-content: center;
+    align-items: center;
+  }
 
   @media (max-width: 48rem) {
     display: none;
   }
-}
-
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  opacity: 0.8;
-}
-
-.blob-apricot {
-  inset: 0 15% 30% 15%;
-  background: var(--color-apricot);
-}
-.blob-terracotta {
-  inset: 35% 45% 0 0;
-  background: #e8875a;
-}
-.blob-moss {
-  inset: 40% 0 5% 42%;
-  background: #9dbf86;
-}
-.blob-forest {
-  inset: 25% 28% 22% 28%;
-  background: #6f9f84;
-  opacity: 0.7;
 }
 
 /* Section tiles --------------------------------------------------------- */
@@ -196,4 +184,8 @@
     margin: 0;
     max-inline-size: 40rem;
   }
+}
+
+.admin-shortcuts {
+  margin-block-start: 2rem;
 }

@@ -1,0 +1,85 @@
+<section class="team" aria-labelledby="team-heading">
+  <h2 id="team-heading" #teamHeading tabindex="-1">{{ 'admin.team.title' | t }}</h2>
+  <p>{{ 'admin.team.lead' | t }}</p>
+  <p class="visually-hidden" role="status">{{ message() }}</p>
+
+  @if (loadError()) {
+    <p class="callout" role="alert">{{ 'common.loadError' | t }}</p>
+  } @else if (admins(); as list) {
+    @if (message()) {
+      <p class="done" aria-hidden="true">{{ message() }}</p>
+    }
+    @if (actionError()) {
+      <p class="callout" role="alert">{{ 'admin.team.actionError' | t }}</p>
+    }
+
+    <ul class="people">
+      @for (admin of list; track admin.id) {
+        <li class="person">
+          <span class="email">
+            {{ admin.email }}
+            @if (admin.id === auth.profile()?.id) {
+              {{ 'admin.team.you' | t }}
+            }
+          </span>
+          @if (admin.id !== auth.profile()?.id) {
+            @if (removingId() === admin.id) {
+              <span class="confirm">
+                {{ 'admin.team.confirmText' | t }}
+                <button
+                  #confirmRemove
+                  type="button"
+                  class="btn btn-remove"
+                  [disabled]="busy()"
+                  (click)="remove(admin)"
+                >
+                  {{ 'admin.team.confirmRemove' | t
+                  }}<span class="visually-hidden">: {{ admin.email }}</span>
+                </button>
+                <button type="button" class="btn btn-quiet" (click)="cancelRemove()">
+                  {{ 'admin.cancel' | t }}
+                </button>
+              </span>
+            } @else {
+              <button
+                type="button"
+                class="btn btn-quiet"
+                [disabled]="busy()"
+                (click)="startRemove(admin)"
+              >
+                {{ 'admin.team.remove' | t
+                }}<span class="visually-hidden">: {{ admin.email }}</span>
+              </button>
+            }
+          }
+        </li>
+      }
+    </ul>
+
+    <form class="add" [formGroup]="form" (ngSubmit)="add()" novalidate>
+      <div class="field">
+        <label class="label" for="f-admin-email">{{ 'admin.team.email' | t }}</label>
+        <p class="hint" id="h-admin-email">{{ 'admin.team.emailHint' | t }}</p>
+        @if (fieldError(); as msg) {
+          <p class="error-message" id="e-admin-email">{{ msg }}</p>
+        }
+        <input
+          #emailInput
+          id="f-admin-email"
+          class="input"
+          type="email"
+          autocomplete="off"
+          spellcheck="false"
+          formControlName="email"
+          [attr.aria-invalid]="!!fieldError()"
+          [attr.aria-describedby]="'h-admin-email' + (fieldError() ? ' e-admin-email' : '')"
+        />
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="busy()">
+        {{ 'admin.team.add' | t }}
+      </button>
+    </form>
+  } @else {
+    <p>{{ 'common.loading' | t }}</p>
+  }
+</section>

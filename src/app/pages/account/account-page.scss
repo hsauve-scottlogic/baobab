@@ -63,6 +63,11 @@
   background: var(--color-terracotta-tint);
 }
 
+.side-col {
+  display: grid;
+  gap: 1.5rem;
+}
+
 .side {
   padding: 1.5rem;
   background: var(--color-surface);

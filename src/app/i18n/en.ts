@@ -30,8 +30,8 @@ export const en = {
     submit: 'Add a listing',
     menu: 'Menu',
     signIn: 'Organisation sign in',
+    signOut: 'Sign out',
     account: 'My listings',
-    admin: 'Review queue',
   },
   location: {
     label: 'Your area',
@@ -238,6 +238,15 @@ export const en = {
     approved: 'Live',
     rejected: 'Not approved',
   },
+  adminShortcuts: {
+    title: 'Admin',
+    text: 'Review listings before they appear on Baobab, and choose who else can.',
+    none: 'No listings are waiting for review.',
+    one: '1 listing is waiting for review.',
+    many: '{count} listings are waiting for review.',
+    review: 'Review listings',
+    manage: 'Manage admins',
+  },
   account: {
     title: 'My listings',
     signedInAs: 'Signed in as {email}',
@@ -276,6 +285,24 @@ export const en = {
     rejected: 'Rejected “{title}”.',
     actionError:
       'Sorry, that did not work. The listing may already have been reviewed. Refresh the page to see the latest queue.',
+    team: {
+      title: 'Admins',
+      lead: 'Admins can review listings and add or remove other admins.',
+      you: '(you)',
+      remove: 'Remove',
+      confirmText: 'They will no longer be able to review listings.',
+      confirmRemove: 'Remove admin',
+      email: 'Add an admin',
+      emailHint: 'Their email address. They must have signed in to Baobab at least once.',
+      add: 'Add admin',
+      required: 'Enter their email address',
+      added: '{email} is now an admin.',
+      removed: '{email} is no longer an admin.',
+      alreadyAdmin: '{email} is already an admin.',
+      notFound:
+        'No one has signed in with that email address yet. Ask them to sign in once, then try again.',
+      actionError: 'Sorry, that did not work. Refresh the page and try again.',
+    },
   },
   about: {
     title: 'About Baobab',

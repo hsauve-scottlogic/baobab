@@ -6,13 +6,16 @@
       <app-location-picker size="large" />
     </div>
     <div class="hero-art" aria-hidden="true">
-      <span class="blob blob-apricot"></span>
-      <span class="blob blob-terracotta"></span>
-      <span class="blob blob-moss"></span>
-      <span class="blob blob-forest"></span>
+      <app-logo />
     </div>
   </div>
 </section>
+
+@if (auth.isAdmin()) {
+  <div class="container admin-shortcuts">
+    <app-admin-shortcuts />
+  </div>
+}
 
 <section class="container section" aria-labelledby="sections-title">
   <h2 id="sections-title">{{ 'home.sectionsTitle' | t }}</h2>

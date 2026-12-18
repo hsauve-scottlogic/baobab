@@ -64,9 +64,15 @@ import { TranslatePipe } from '../i18n/translate.pipe';
           <div>
             <h2>{{ 'footer.linksTitle' | t }}</h2>
             <ul>
-              <li><a routerLink="/about">{{ 'nav.about' | t }}</a></li>
-              <li><a routerLink="/contact">{{ 'nav.contact' | t }}</a></li>
-              <li><a routerLink="/submit">{{ 'nav.submit' | t }}</a></li>
+              <li>
+                <a routerLink="/about">{{ 'nav.about' | t }}</a>
+              </li>
+              <li>
+                <a routerLink="/contact">{{ 'nav.contact' | t }}</a>
+              </li>
+              <li>
+                <a routerLink="/submit">{{ 'nav.submit' | t }}</a>
+              </li>
             </ul>
           </div>
           <div>

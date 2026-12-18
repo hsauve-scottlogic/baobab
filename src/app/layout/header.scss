@@ -90,7 +90,8 @@
   align-items: center;
   gap: 0.25rem 1rem;
 
-  a:not(.btn) {
+  a:not(.btn),
+  .sign-out {
     color: #fff;
     font-weight: 700;
     font-size: 0.95rem;
@@ -101,6 +102,15 @@
       text-decoration-thickness: 0.15em;
     }
   }
+}
+
+.sign-out {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-decoration-line: underline;
+  cursor: pointer;
 }
 
 /* Small screens: location stays visible, nav collapses behind a menu button */
@@ -140,8 +150,10 @@
     flex-direction: column;
     align-items: stretch;
 
-    a:not(.btn) {
+    a:not(.btn),
+    .sign-out {
       padding: 0.6rem 0.9rem;
+      text-align: start;
     }
   }
 

@@ -1,7 +1,23 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import type { Session, SupabaseClient } from '@supabase/supabase-js';
-import { Profile, Role } from './models';
+import type { PostgrestError, Session, SupabaseClient } from '@supabase/supabase-js';
+import { AdminUser, Profile, Role } from './models';
 import { mayHaveSession, SUPABASE } from './supabase';
+
+/**
+ * Raised by the admin functions in `supabase/migrations/*_manage_admins.sql`, from the error hint:
+ * `not_found` (no one has signed in with that email), `self` (an admin removing themselves),
+ * `forbidden` (not an admin).
+ */
+export type AdminErrorCode = 'not_found' | 'self' | 'forbidden' | 'unknown';
+
+export class AdminError extends Error {
+  constructor(
+    readonly code: AdminErrorCode,
+    message: string,
+  ) {
+    super(message);
+  }
+}
 
 interface ProfileRow {
   id: string;
@@ -91,6 +107,24 @@ export class AuthService {
     this._profile.set({ ...profile, organisationName });
   }
 
+  /** Everyone with the admin role. Admins only: the database refuses anyone else. */
+  async admins(): Promise<AdminUser[]> {
+    const supabase = await this.supabase();
+    const { data, error } = await supabase.rpc('list_admins');
+    if (error) throw toAdminError(error);
+    return (data as AdminUser[] | null) ?? [];
+  }
+
+  /** Gives or removes the admin role. The person must have signed in at least once. */
+  async setAdmin(email: string, admin: boolean): Promise<void> {
+    const supabase = await this.supabase();
+    const { error } = await supabase.rpc('set_admin', {
+      target_email: email.trim(),
+      make_admin: admin,
+    });
+    if (error) throw toAdminError(error);
+  }
+
   private async loadProfile(supabase: SupabaseClient, session: Session | null): Promise<void> {
     if (!session) {
       this._profile.set(null);
@@ -112,6 +146,11 @@ export class AuthService {
         : null,
     );
   }
+}
+
+function toAdminError(error: PostgrestError): AdminError {
+  const code = (['not_found', 'self', 'forbidden'] as const).find((c) => c === error.hint);
+  return new AdminError(code ?? 'unknown', error.message);
 }
 
 /** Only same-site paths, so a crafted `?next=` cannot send people to another website. */

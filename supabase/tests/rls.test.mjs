@@ -235,6 +235,48 @@ const allProfiles = await as('authenticated', 'admin', (tx) =>
 );
 check('admin sees all profiles', allProfiles.rows[0].n === 4);
 
+// Managing admins (20261218000000_manage_admins.sql)
+const admins = await as('authenticated', 'admin', (tx) =>
+  tx.query(`select email from public.list_admins()`),
+);
+check('admin lists the admins', admins.rows.length === 1 && admins.rows[0].email === 'admin@x.org');
+msg = await fails('authenticated', 'alice', `select * from public.list_admins()`);
+check('submitter cannot list admins', msg && /Only admins/.test(msg));
+msg = await fails('anon', null, `select * from public.list_admins()`);
+check('anon cannot list admins', msg && /permission denied/.test(msg));
+msg = await fails('authenticated', 'alice', `select public.set_admin('alice@x.org', true)`);
+check('submitter cannot make themselves admin via set_admin', msg && /Only admins/.test(msg));
+msg = await fails('anon', null, `select public.set_admin('alice@x.org', true)`);
+check('anon cannot call set_admin', msg && /permission denied/.test(msg));
+msg = await fails('authenticated', 'admin', `select public.set_admin('nobody@x.org', true)`);
+check('set_admin with an unknown email fails', msg && /No account/.test(msg));
+msg = await fails('authenticated', 'admin', `select public.set_admin('admin@x.org', false)`);
+check('admin cannot remove themselves', msg && /cannot remove yourself/.test(msg));
+
+await as('authenticated', 'admin', (tx) =>
+  tx.query(`select public.set_admin(' Alice@X.org ', true)`),
+);
+n = await as('authenticated', 'alice', (tx) =>
+  tx.query(`select count(*)::int n from public.profiles`),
+);
+check(
+  'promoted admin (email matched ignoring case and spaces) has admin rights',
+  n.rows[0].n === 4,
+);
+await as('authenticated', 'alice', (tx) =>
+  tx.query(`select public.set_admin('admin@x.org', false)`),
+);
+msg = await fails('authenticated', 'admin', `select * from public.list_admins()`);
+check('an admin can remove another admin', msg && /Only admins/.test(msg));
+await as('authenticated', 'alice', (tx) =>
+  tx.query(`select public.set_admin('admin@x.org', true)`),
+);
+await as('authenticated', 'admin', (tx) =>
+  tx.query(`select public.set_admin('alice@x.org', false)`),
+);
+const role = await db.query(`select role from public.profiles where id = $1`, [users.alice]);
+check('demoted admin is a submitter again', role.rows[0].role === 'submitter');
+
 // anon cannot write
 msg = await fails('anon', null, insertSql, listing('anon'));
 check('anon cannot insert', msg && /permission denied/.test(msg));

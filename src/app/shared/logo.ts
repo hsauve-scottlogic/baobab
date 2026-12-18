@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-/** The Baobab mark: a baobab tree under a rising sun. Decorative; the name is given as text beside it. */
+/** The Baobab mark: a baobab tree under a rising sun. Decorative; the name is given as text beside it.
+ * Size it with the `--logo-size` custom property (default 2.5rem). */
 @Component({
   selector: 'app-logo',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -10,8 +11,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       display: inline-flex;
     }
     svg {
-      inline-size: 2.5rem;
-      block-size: 2.5rem;
+      inline-size: var(--logo-size, 2.5rem);
+      block-size: var(--logo-size, 2.5rem);
     }
   `,
   template: `

@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { of } from 'rxjs';
 import { AuthService } from '../app/core/auth.service';
 import { ListingsApi } from '../app/core/listings-api';
-import { Listing, ModeratedListing, Profile } from '../app/core/models';
+import { AdminUser, Listing, ModeratedListing, Profile } from '../app/core/models';
 
 /** Stand-ins for the two services that talk to Supabase. Spy on their methods in specs. */
 
@@ -41,6 +41,8 @@ export function createFakeAuth(options: FakeAuthOptions = {}) {
     sendSignInLink: (_email: string, _next?: string) => Promise.resolve(),
     signOut: () => Promise.resolve(),
     updateOrganisationName: (_name: string) => Promise.resolve(),
+    admins: () => Promise.resolve<AdminUser[]>(admin ? [{ id: 'user-1', email }] : []),
+    setAdmin: (_email: string, _admin: boolean) => Promise.resolve(),
   };
 }
 
